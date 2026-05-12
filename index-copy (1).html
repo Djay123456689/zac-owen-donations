@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate to Zac and Owen</title>
+  <style>
+    :root {
+      --ink: #19221d;
+      --muted: #5d6b61;
+      --paper: #fffdf5;
+      --leaf: #23684b;
+      --leaf-dark: #124432;
+      --gold: #f4b942;
+      --sky: #d8eef4;
+      --line: #d7dfcf;
+      --danger: #9c2f24;
+      --shadow: 0 16px 40px rgba(31, 48, 36, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background-color: var(--custom-bg-color, #f6f0d6);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(244, 185, 66, 0.25), transparent 28%),
+        linear-gradient(135deg, #f6f0d6 0%, #d8eef4 48%, #e7f3df 100%);
+      background-attachment: scroll;
+    }
+
+    .djay-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: none;
+      padding: 12px 18px;
+      background: var(--leaf-dark);
+      color: white;
+      border-bottom: 4px solid var(--gold);
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 900;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .djay-banner.active {
+      display: block;
+    }
+
+    .taco-rain {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .taco {
+      position: absolute;
+      top: -64px;
+      font-size: var(--taco-size, 34px);
+      animation: tacoFall var(--taco-speed, 4s) linear forwards;
+      filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes tacoFall {
+      from {
+        transform: translateY(-80px) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(calc(100vh + 130px)) rotate(540deg);
+      }
+    }
+
+    header {
+      padding: 34px 20px 22px;
+      text-align: center;
+    }
+
+    h1 {
+      max-width: 940px;
+      margin: 10px auto 12px;
+      font-size: clamp(2.25rem, 8vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 820px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      line-height: 1.45;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto 44px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    section,
+    aside {
+      background: rgba(255, 253, 245, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .donation-panel {
+      padding: 24px;
+    }
+
+    .story-panel {
+      padding: 24px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+    }
+
+    p {
+      line-height: 1.55;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .name-field {
+      display: grid;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .name-field label {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .name-field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .owner-panel {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto 18px;
+      padding: 18px;
+      background: rgba(255, 253, 245, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .owner-panel h2 {
+      margin-bottom: 8px;
+    }
+
+    .owner-login,
+    .owner-controls {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .owner-controls {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .owner-controls .wide {
+      grid-column: 1 / -1;
+    }
+
+    .owner-controls .boost-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .owner-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .owner-field label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .owner-field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .owner-field input[type="color"] {
+      padding: 5px;
+    }
+
+    .owner-button {
+      min-height: 46px;
+      padding: 0 12px;
+      background: var(--leaf-dark);
+      color: white;
+    }
+
+    .owner-button.warning {
+      background: var(--danger);
+    }
+
+    .owner-message {
+      min-height: 22px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    button {
+      min-height: 58px;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(20, 68, 50, 0.18);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .donate-button {
+      background: var(--leaf);
+      color: white;
+    }
+
+    .donate-button.big {
+      grid-column: 1 / -1;
+      background: var(--gold);
+      color: #2e2410;
+    }
+
+    .reset-button {
+      width: 100%;
+      margin-top: 14px;
+      background: #f5dedb;
+      color: var(--danger);
+      border: 1px solid #e8aaa2;
+    }
+
+    .stats {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat {
+      padding: 14px;
+      background: #f5faed;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(1.45rem, 5vw, 2.4rem);
+      font-weight: 900;
+      word-break: break-word;
+    }
+
+    .progress-shell {
+      height: 28px;
+      padding: 4px;
+      background: #e5eddc;
+      border: 1px solid #cbd8c4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--leaf), var(--gold));
+      transition: width 280ms ease;
+    }
+
+    .notice {
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--sky);
+      border-left: 5px solid #397f92;
+      border-radius: 8px;
+      color: #204a55;
+      font-weight: 700;
+    }
+
+    .leaderboard {
+      margin-top: 18px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .leaderboard h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .leaderboard-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .leaderboard-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f5faed;
+      border: 1px solid var(--line);
+      font-weight: 800;
+    }
+
+    .leaderboard-name {
+      overflow-wrap: anywhere;
+    }
+
+    .leaderboard-amount {
+      flex: 0 0 auto;
+      color: var(--leaf-dark);
+    }
+
+    .receipt {
+      min-height: 56px;
+      margin-top: 16px;
+      padding: 14px;
+      background: #fff7d8;
+      border: 1px solid #edd17a;
+      border-radius: 8px;
+      color: #5d4610;
+      font-weight: 700;
+    }
+
+    .details {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .detail-box {
+      padding: 14px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .detail-box strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--leaf-dark);
+    }
+
+    footer {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto 26px;
+      padding: 8px 12px;
+      color: #777777;
+      text-align: center;
+      font-size: 0.72rem;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .button-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .donation-panel,
+      .story-panel {
+        padding: 18px;
+      }
+
+      .owner-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="djay-banner" id="djayBanner"></div>
+  <div class="taco-rain" id="tacoRainLayer" aria-hidden="true"></div>
+
+  <header>
+    <h1>Donate to Zac and Owen for Free Markers</h1>
+    <p class="subtitle">
+      A super serious fundraiser for marker greatness and the mission to help world hunger in <span id="countrySubtitleText">Ecuador</span>.
+    </p>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="donation-panel" aria-labelledby="donate-title">
+        <h2 id="donate-title">Donation System</h2>
+        <p>
+          Click a button to add dollars to the saved total. When the online database is connected, everyone who opens the website sees the same shared amount.
+        </p>
+
+        <div class="name-field">
+          <label for="donorName">Your name for the leaderboard</label>
+          <input id="donorName" maxlength="24" placeholder="Type your name">
+        </div>
+
+        <div class="button-grid" aria-label="Donation options">
+          <button class="donate-button" data-amount="1">$1 Donation</button>
+          <button class="donate-button" data-amount="10">$10 Donation</button>
+          <button class="donate-button" data-amount="100">$100 Donation</button>
+          <button class="donate-button" data-amount="1000">$1,000 Donation</button>
+          <button class="donate-button big" data-amount="100000">$100,000 Donation</button>
+          <button class="donate-button big" data-amount="1000000">$1,000,000 Donation</button>
+          <button class="donate-button big" data-amount="10000000">$10,000,000 Donation</button>
+        </div>
+
+        <div class="receipt" id="receipt">
+          No donation yet. Choose an amount to begin.
+        </div>
+
+      </section>
+
+      <aside class="story-panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">World Hunger Goal</h2>
+        <p>
+          On this website, solving one hunger in <span id="countryText">Ecuador</span> costs exactly $100,000,000,000. That is one hundred billion dollars.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Saved Total</span>
+            <span class="stat-value" id="total">$0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Dollars Still Needed</span>
+            <span class="stat-value" id="remaining">$100,000,000,000</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Progress</span>
+            <span class="stat-value" id="percent">0%</span>
+          </div>
+        </div>
+
+        <div class="progress-shell" aria-label="Progress to one hunger solved">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="notice" id="statusMessage">
+          Goal status: the marker mission has begun.
+        </div>
+
+        <div class="leaderboard" aria-labelledby="leaderboard-title">
+          <h3 id="leaderboard-title">Top Donors</h3>
+          <ol class="leaderboard-list" id="leaderboardList">
+            <li>
+              <span class="leaderboard-name">No donors yet</span>
+              <span class="leaderboard-amount">$0</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="details">
+          <div class="detail-box">
+            <strong>Zac and Owen Marker Fund</strong>
+            Every dollar helps the marker table get closer to colorful greatness.
+          </div>
+          <div class="detail-box">
+            <strong><span id="countryTitleText">Ecuador</span> Hunger Mission</strong>
+            Donations support the <span id="countryDetailText">Ecuador</span> hunger mission and the Zac and Owen marker fund.
+          </div>
+          <div class="detail-box">
+            <strong>Saved Total</strong>
+            The website saves the number online with Supabase, so the total appears across different computers and phones.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="owner-panel" aria-labelledby="owner-title">
+    <h2 id="owner-title">Owner Permission</h2>
+    <p>Enter the owner password to change the saved counter, country, and colors.</p>
+
+    <div class="owner-login" id="ownerLogin">
+      <div class="owner-field">
+        <label for="ownerPassword">Password</label>
+        <input id="ownerPassword" type="password" placeholder="Owner password">
+      </div>
+      <button class="owner-button" id="unlockOwnerButton">Unlock Owner Controls</button>
+    </div>
+
+    <div class="owner-controls hidden" id="ownerControls">
+      <div class="owner-field">
+        <label for="ownerMoney">Set money total</label>
+        <input id="ownerMoney" type="number" min="0" step="1" placeholder="0">
+      </div>
+      <button class="owner-button" id="setMoneyButton">Set Money</button>
+      <button class="owner-button warning" id="resetMoneyButton">Reset Money</button>
+      <button class="owner-button warning" id="resetLeaderboardButton">Reset Leaderboard</button>
+
+      <div class="owner-field">
+        <label for="ownerCountry">Donation country</label>
+        <input id="ownerCountry" maxlength="32" placeholder="Ecuador">
+      </div>
+      <button class="owner-button warning" id="setCountryButton">Change Country and Reset Counter</button>
+
+      <div class="owner-field">
+        <label for="mainColor">Main color</label>
+        <input id="mainColor" type="color" value="#23684b">
+      </div>
+      <div class="owner-field">
+        <label for="accentColor">Accent color</label>
+        <input id="accentColor" type="color" value="#f4b942">
+      </div>
+      <div class="owner-field">
+        <label for="skyColor">Info color</label>
+        <input id="skyColor" type="color" value="#d8eef4">
+      </div>
+      <button class="owner-button" id="saveColorsButton">Save Colors</button>
+
+      <div class="owner-field">
+        <label for="boostSeconds">Boost seconds</label>
+        <input id="boostSeconds" type="number" min="1" max="999" step="1" value="15">
+      </div>
+      <div class="wide boost-buttons" aria-label="Donation money multipliers">
+        <button class="owner-button" data-multiplier="2">2x Money Per Click</button>
+        <button class="owner-button" data-multiplier="4">4x Money Per Click</button>
+        <button class="owner-button" data-multiplier="8">8x Money Per Click</button>
+      </div>
+
+      <div class="owner-field wide">
+        <label for="djayText">DJay top text</label>
+        <input id="djayText" maxlength="80" placeholder="Text shown as djay: your message">
+      </div>
+
+      <button class="owner-button wide" id="rainTacosButton">Make It Rain Tacos</button>
+
+      <div class="owner-field">
+        <label for="backgroundColor">Background color</label>
+        <input id="backgroundColor" type="color" value="#f6f0d6">
+      </div>
+    </div>
+
+    <div class="owner-message" id="ownerMessage"></div>
+  </section>
+
+  <footer>
+    Demo website.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+  <script>
+    const goal = 100000000000;
+    const storageKey = "zacOwenFakeDonationTotal";
+
+    // ── PASTE YOUR SUPABASE CREDENTIALS HERE ────────────────────────────────
+    const SUPABASE_URL = "https://rhdvaxgdpzqswoxfycio.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJoZHZheGdkcHpxc3dveGZ5Y2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2MTEzOTcsImV4cCI6MjA5NDE4NzM5N30.9qb_ifTgr7fGTs4xvrtEmCAk8pzxliPifiOSxbZOSGM";
+    // ────────────────────────────────────────────────────────────────────────
+
+    const totalElement = document.getElementById("total");
+    const remainingElement = document.getElementById("remaining");
+    const percentElement = document.getElementById("percent");
+    const progressFill = document.getElementById("progressFill");
+    const receipt = document.getElementById("receipt");
+    const statusMessage = document.getElementById("statusMessage");
+    const donorNameInput = document.getElementById("donorName");
+    const leaderboardList = document.getElementById("leaderboardList");
+    const donateButtons = document.querySelectorAll(".donate-button");
+    const countryText = document.getElementById("countryText");
+    const countrySubtitleText = document.getElementById("countrySubtitleText");
+    const countryTitleText = document.getElementById("countryTitleText");
+    const countryDetailText = document.getElementById("countryDetailText");
+    const ownerLogin = document.getElementById("ownerLogin");
+    const ownerControls = document.getElementById("ownerControls");
+    const ownerPassword = document.getElementById("ownerPassword");
+    const unlockOwnerButton = document.getElementById("unlockOwnerButton");
+    const ownerMoney = document.getElementById("ownerMoney");
+    const setMoneyButton = document.getElementById("setMoneyButton");
+    const resetMoneyButton = document.getElementById("resetMoneyButton");
+    const resetLeaderboardButton = document.getElementById("resetLeaderboardButton");
+    const ownerCountry = document.getElementById("ownerCountry");
+    const setCountryButton = document.getElementById("setCountryButton");
+    const mainColor = document.getElementById("mainColor");
+    const accentColor = document.getElementById("accentColor");
+    const skyColor = document.getElementById("skyColor");
+    const saveColorsButton = document.getElementById("saveColorsButton");
+    const ownerMessage = document.getElementById("ownerMessage");
+    const boostSeconds = document.getElementById("boostSeconds");
+    const multiplierButtons = document.querySelectorAll("[data-multiplier]");
+    const djayText = document.getElementById("djayText");
+    const djayBanner = document.getElementById("djayBanner");
+    const rainTacosButton = document.getElementById("rainTacosButton");
+    const tacoRainLayer = document.getElementById("tacoRainLayer");
+    const backgroundColor = document.getElementById("backgroundColor");
+
+    let total = Number(localStorage.getItem(storageKey)) || 0;
+    let supabase = null;
+    let usingOnlineSave = false;
+    let settings = {
+      country: "Ecuador",
+      mainColor: "#23684b",
+      accentColor: "#f4b942",
+      skyColor: "#d8eef4",
+      backgroundColor: "#f6f0d6"
+    };
+    let clickMultiplier = 1;
+    let multiplierTimer = null;
+    let multiplierEndsAt = 0;
+
+    function money(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency", currency: "USD", maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function saveTotal() {
+      try { localStorage.setItem(storageKey, String(total)); } catch (e) {}
+    }
+
+    function saveLocalSettings() {
+      try {
+        localStorage.setItem("zacOwenSiteSettings", JSON.stringify({
+          country: settings.country,
+          mainColor: settings.mainColor,
+          accentColor: settings.accentColor,
+          skyColor: settings.skyColor,
+          backgroundColor: settings.backgroundColor
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocalSettings() {
+      try {
+        const s = localStorage.getItem("zacOwenSiteSettings");
+        if (s) settings = { ...settings, ...JSON.parse(s) };
+      } catch (e) { localStorage.removeItem("zacOwenSiteSettings"); }
+    }
+
+    function applySettings() {
+      document.documentElement.style.setProperty("--leaf", settings.mainColor);
+      document.documentElement.style.setProperty("--leaf-dark", settings.mainColor);
+      document.documentElement.style.setProperty("--gold", settings.accentColor);
+      document.documentElement.style.setProperty("--sky", settings.skyColor);
+      countryText.textContent = settings.country;
+      countrySubtitleText.textContent = settings.country;
+      countryTitleText.textContent = settings.country;
+      countryDetailText.textContent = settings.country;
+      ownerCountry.value = settings.country;
+      mainColor.value = settings.mainColor;
+      accentColor.value = settings.accentColor;
+      skyColor.value = settings.skyColor;
+      backgroundColor.value = settings.backgroundColor || "#f6f0d6";
+      document.documentElement.style.setProperty("--custom-bg-color", settings.backgroundColor || "#f6f0d6");
+    }
+
+    function showOwnerMessage(msg) { ownerMessage.textContent = msg; }
+
+    function getDonorName() {
+      return donorNameInput.value.trim().replace(/\s+/g, " ") || "Anonymous";
+    }
+
+    function getDonorId(name) {
+      return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "anonymous";
+    }
+
+    function renderLeaderboard(donors) {
+      leaderboardList.innerHTML = "";
+      if (!donors.length) {
+        leaderboardList.innerHTML = '<li><span class="leaderboard-name">No donors yet</span><span class="leaderboard-amount">$0</span></li>';
+        return;
+      }
+      donors.forEach((donor, i) => {
+        const li = document.createElement("li");
+        const n = document.createElement("span");
+        const a = document.createElement("span");
+        n.className = "leaderboard-name";
+        a.className = "leaderboard-amount";
+        n.textContent = (i + 1) + ". " + donor.name;
+        a.textContent = money(Number(donor.amount) || 0);
+        li.append(n, a);
+        leaderboardList.appendChild(li);
+      });
+    }
+
+    function getErrorMessage(error) {
+      if (!error) return "Unknown error.";
+      return error.code ? error.code + ": " + error.message : (error.message || String(error));
+    }
+
+    function updatePage() {
+      const remaining = Math.max(goal - total, 0);
+      const progress = Math.min((total / goal) * 100, 100);
+      totalElement.textContent = money(total);
+      remainingElement.textContent = money(remaining);
+      percentElement.textContent = progress.toFixed(8).replace(/\.?0+$/, "") + "%";
+      progressFill.style.width = progress + "%";
+      if (total >= goal) {
+        statusMessage.textContent = "Goal status: one hunger has been solved. Zac and Owen are legends.";
+      } else if (total >= 1000000) {
+        statusMessage.textContent = "Goal status: massive progress. The marker headquarters is cheering.";
+      } else if (total > 0) {
+        statusMessage.textContent = "Goal status: donations are saved and the mission is moving.";
+      } else {
+        statusMessage.textContent = "Goal status: the marker mission has begun.";
+      }
+    }
+
+    // ── Supabase backend ─────────────────────────────────────────────────────
+
+    function hasSupabaseConfig() {
+      return SUPABASE_URL && !SUPABASE_URL.startsWith("PASTE_") &&
+             SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith("PASTE_");
+    }
+
+    async function sbFetch(path, options = {}) {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
+        headers: {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+          "Content-Type": "application/json",
+          "Prefer": options.prefer || "return=representation",
+          ...options.headers
+        },
+        method: options.method || "GET",
+        body: options.body ? JSON.stringify(options.body) : undefined
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(res.status + " " + text);
+      }
+      return res.status === 204 ? null : res.json();
+    }
+
+    async function loadFromSupabase() {
+      // Load total
+      const totals = await sbFetch("donation_total?id=eq.1&select=amount");
+      if (totals && totals[0]) {
+        total = Number(totals[0].amount) || 0;
+        saveTotal();
+        updatePage();
+      }
+
+      // Load leaderboard
+      const donors = await sbFetch("leaderboard?select=name,amount&order=amount.desc&limit=10");
+      if (donors) renderLeaderboard(donors);
+
+      // Load settings
+      const settingsRows = await sbFetch("site_settings?id=eq.1&select=*");
+      if (settingsRows && settingsRows[0]) {
+        const s = settingsRows[0];
+        settings = { ...settings, ...s };
+        saveLocalSettings();
+        applySettings();
+      }
+    }
+
+    // Poll every 5 seconds to keep totals in sync across browsers
+    function startPolling() {
+      setInterval(async () => {
+        if (!usingOnlineSave) return;
+        try {
+          const totals = await sbFetch("donation_total?id=eq.1&select=amount");
+          if (totals && totals[0]) {
+            const serverTotal = Number(totals[0].amount) || 0;
+            // Only update if server is ahead (another browser added more)
+            if (serverTotal > total) {
+              total = serverTotal;
+              saveTotal();
+              updatePage();
+            }
+          }
+          const donors = await sbFetch("leaderboard?select=name,amount&order=amount.desc&limit=10");
+          if (donors) renderLeaderboard(donors);
+        } catch (e) { /* silent */ }
+      }, 5000);
+    }
+
+    async function startOnlineSave() {
+      if (!hasSupabaseConfig()) {
+        receipt.textContent = "Local mode: paste your Supabase URL and anon key into the code to go online.";
+        return;
+      }
+
+      try {
+        await loadFromSupabase();
+        usingOnlineSave = true;
+        receipt.textContent = "Online mode: shared total connected via Supabase.";
+        startPolling();
+      } catch (error) {
+        usingOnlineSave = false;
+        receipt.textContent = "Local mode: could not connect to Supabase. " + getErrorMessage(error);
+        updatePage();
+      }
+    }
+
+    // Batch sync: accumulate clicks, flush every 600ms
+    let pendingSync = 0;
+    let pendingDonorAmounts = {};
+    let syncScheduled = false;
+
+    function scheduleSyncFlush() {
+      if (syncScheduled) return;
+      syncScheduled = true;
+      setTimeout(flushSync, 600);
+    }
+
+    async function flushSync() {
+      if (!usingOnlineSave) { syncScheduled = false; return; }
+
+      const amountToAdd = pendingSync;
+      const donorSnapshot = { ...pendingDonorAmounts };
+      pendingSync = 0;
+      pendingDonorAmounts = {};
+      syncScheduled = false;
+
+      if (amountToAdd === 0) return;
+
+      try {
+        // Increment total using RPC
+        await sbFetch("rpc/increment_total", {
+          method: "POST",
+          body: { inc: amountToAdd },
+          prefer: "return=minimal"
+        });
+
+        // Upsert each donor
+        for (const [donorId, donor] of Object.entries(donorSnapshot)) {
+          await sbFetch("rpc/upsert_donor", {
+            method: "POST",
+            body: { p_id: donorId, p_name: donor.name, p_amount: donor.amount },
+            prefer: "return=minimal"
+          });
+        }
+      } catch (error) {
+        receipt.textContent = "Sync error (clicks still counted locally): " + getErrorMessage(error);
+      }
+    }
+
+    function addDonation(amount) {
+      amount = amount * clickMultiplier;
+      const donorName = getDonorName();
+      const donorId = getDonorId(donorName);
+
+      // Instant local update
+      total += amount;
+      saveTotal();
+      updatePage();
+      receipt.textContent = "+" + money(amount) + " — total is now " + money(total) + ". Keep clicking!";
+
+      // Queue background sync
+      if (usingOnlineSave) {
+        pendingSync += amount;
+        if (!pendingDonorAmounts[donorId]) pendingDonorAmounts[donorId] = { name: donorName, amount: 0 };
+        pendingDonorAmounts[donorId].amount += amount;
+        scheduleSyncFlush();
+      }
+    }
+
+    async function setSharedTotal(newTotal, message) {
+      total = Math.max(Number(newTotal) || 0, 0);
+      saveTotal();
+      updatePage();
+      if (usingOnlineSave) {
+        await sbFetch("donation_total?id=eq.1", {
+          method: "PATCH",
+          body: { amount: total },
+          prefer: "return=minimal"
+        });
+      }
+      showOwnerMessage(message);
+    }
+
+    async function saveSharedSettings(newSettings, message) {
+      settings = { ...settings, ...newSettings };
+      saveLocalSettings();
+      applySettings();
+      if (usingOnlineSave) {
+        await sbFetch("site_settings?id=eq.1", {
+          method: "PATCH",
+          body: getSharedSettings(),
+          prefer: "return=minimal"
+        });
+      }
+      showOwnerMessage(message);
+    }
+
+    function getSharedSettings() {
+      return {
+        country: settings.country,
+        mainColor: settings.mainColor,
+        accentColor: settings.accentColor,
+        skyColor: settings.skyColor,
+        backgroundColor: settings.backgroundColor
+      };
+    }
+
+    // ── Owner controls ───────────────────────────────────────────────────────
+
+    unlockOwnerButton.addEventListener("click", () => {
+      if (ownerPassword.value === "Don41d!") {
+        ownerLogin.classList.add("hidden");
+        ownerControls.classList.remove("hidden");
+        ownerMoney.value = total;
+        showOwnerMessage("Owner controls unlocked.");
+        updateDjayBanner();
+      } else {
+        showOwnerMessage("Wrong password.");
+      }
+    });
+
+    setMoneyButton.addEventListener("click", async () => {
+      try { await setSharedTotal(ownerMoney.value, "Money total updated."); }
+      catch (e) { showOwnerMessage("Could not update. " + getErrorMessage(e)); }
+    });
+
+    resetMoneyButton.addEventListener("click", async () => {
+      try {
+        await setSharedTotal(0, "Money total reset to $0.");
+        ownerMoney.value = 0;
+      } catch (e) { showOwnerMessage("Could not reset. " + getErrorMessage(e)); }
+    });
+
+    resetLeaderboardButton.addEventListener("click", async () => {
+      try {
+        if (usingOnlineSave) {
+          // Delete all rows — Supabase requires a filter, use amount >= 0 to catch all
+          await sbFetch("leaderboard?amount=gte.0", { method: "DELETE", prefer: "return=minimal" });
+        }
+        renderLeaderboard([]);
+        showOwnerMessage("Leaderboard reset.");
+      } catch (e) { showOwnerMessage("Could not reset leaderboard. " + getErrorMessage(e)); }
+    });
+
+    setCountryButton.addEventListener("click", async () => {
+      const newCountry = ownerCountry.value.trim().replace(/\s+/g, " ") || "Ecuador";
+      try {
+        await saveSharedSettings({ country: newCountry }, "Country changed to " + newCountry + " and counter reset.");
+        await setSharedTotal(0, "Country changed to " + newCountry + " and counter reset.");
+        ownerMoney.value = 0;
+      } catch (e) { showOwnerMessage("Could not update country. " + getErrorMessage(e)); }
+    });
+
+    saveColorsButton.addEventListener("click", async () => {
+      try {
+        await saveSharedSettings({
+          mainColor: mainColor.value,
+          accentColor: accentColor.value,
+          skyColor: skyColor.value,
+          backgroundColor: backgroundColor.value
+        }, "Colors updated.");
+      } catch (e) { showOwnerMessage("Could not update colors. " + getErrorMessage(e)); }
+    });
+
+    multiplierButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const seconds = Math.max(1, Math.min(Number(boostSeconds.value) || 1, 999));
+        clickMultiplier = Number(button.dataset.multiplier);
+        multiplierEndsAt = Date.now() + seconds * 1000;
+        clearInterval(multiplierTimer);
+
+        function updateBoostMessage() {
+          const left = Math.max(0, Math.ceil((multiplierEndsAt - Date.now()) / 1000));
+          if (left <= 0) {
+            clearInterval(multiplierTimer);
+            clickMultiplier = 1;
+            showOwnerMessage("Money per click boost ended.");
+            return;
+          }
+          showOwnerMessage(clickMultiplier + "x money per click is on for " + left + " seconds.");
+        }
+
+        updateBoostMessage();
+        multiplierTimer = setInterval(updateBoostMessage, 1000);
+      });
+    });
+
+    function updateDjayBanner() {
+      const unlocked = !ownerControls.classList.contains("hidden");
+      const text = djayText.value.trim();
+      djayBanner.textContent = unlocked && text ? "djay: " + text : "";
+      djayBanner.classList.toggle("active", Boolean(unlocked && text));
+    }
+
+    djayText.addEventListener("input", updateDjayBanner);
+
+    rainTacosButton.addEventListener("click", () => {
+      for (let i = 0; i < 45; i++) {
+        const taco = document.createElement("div");
+        taco.className = "taco";
+        taco.textContent = "🌮";
+        taco.style.left = Math.random() * 100 + "vw";
+        taco.style.animationDelay = Math.random() * 1.5 + "s";
+        taco.style.setProperty("--taco-speed", 2.5 + Math.random() * 3 + "s");
+        taco.style.setProperty("--taco-size", 24 + Math.random() * 30 + "px");
+        tacoRainLayer.appendChild(taco);
+        taco.addEventListener("animationend", () => taco.remove());
+      }
+      showOwnerMessage("It is raining tacos.");
+    });
+
+    backgroundColor.addEventListener("input", async () => {
+      try { await saveSharedSettings({ backgroundColor: backgroundColor.value }, "Background color updated."); }
+      catch (e) { showOwnerMessage("Could not update background color. " + getErrorMessage(e)); }
+    });
+
+    donateButtons.forEach((button) => {
+      button.addEventListener("click", () => addDonation(Number(button.dataset.amount)));
+    });
+
+    loadLocalSettings();
+    applySettings();
+    updatePage();
+    startOnlineSave();
+  </script>
+</body>
+</html>
